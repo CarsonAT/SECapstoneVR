@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65a3c6301115b0c4a9b55d7586edd634, type: 3}
+  m_Name: HeavyTankStats_Default
+  m_EditorClassIdentifier: Assembly-CSharp::Game.Enemies.Experimental.HeavyTankStats
+  maxHealth: 100
+  movementSpeed: 3.5
+  stoppingDistance: 1.2
+  attackRange: 12
+  attackCooldown: 2
+  decisionInterval: 0.33
+  repathDistanceThreshold: 0.75
+  preferredDistance: 16
+  minimumDistance: 9
+  repositionDistance: 7
+  projectileDamage: 28
+  projectileSpeed: 14
+  telegraphDuration: 1.4
+  burstCount: 2
+  burstInterval: 0.45
+  recoveryDuration: 1.2
+  targetAimOffset: {x: 0, y: -0.25, z: 0}
+  useVelocityPrediction: 1
+  predictionWeight: 0.65
+  maxLeadTime: 1.25
