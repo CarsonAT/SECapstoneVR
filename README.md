@@ -1,6 +1,9 @@
-#Not Moving Hands
-XR Interaction Simulator folder within the project folder
-Drag XR Interaction Simulator blue cube into the main vr scene 
-Once ran it will fix, this is used for testing and will be reverted in VR testing
+# Spelldivers
 
-#Decoupled Hands for Tab to control specific hands
+This is a game based off of the popular game, Helldivers. In our version, you play in virtual reality as a wizard fending off enemies with your spellbook and wand!
+
+## Download & Play (Release Build)
+1. Go to the [GitHub Releases](https://github.com/CarsonAT/SECapstoneVR/releases/tag/build-1) page.
+2. Download the latest release ZIP folder.
+3. Extract the ZIP to a folder on your machine.
+4. Run `SPELLDIVERS ROUGH.exe`.
