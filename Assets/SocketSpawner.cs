@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -8,6 +9,7 @@ public class SocketSpawner : MonoBehaviour
     public XRSocketInteractor socket;
     public GameObject objectToSpawn;
     public Vector3 spawnOffset = new Vector3(0f, 0f, 0f);
+    public GameObject spawnedObject;
 
     public void SpawnObject()
     {
@@ -21,14 +23,14 @@ public class SocketSpawner : MonoBehaviour
         if (socket.hasSelection)
             return;
 
-        // Spawn the object at the socket's position
-        GameObject spawnedObject = Instantiate(
+        // Spawn and store the Wand
+        spawnedObject = Instantiate(
             objectToSpawn,
             socket.transform.position + socket.transform.rotation * spawnOffset,
             socket.transform.rotation
         );
 
-        // Get the interactable component from the spawned object
+        // Get the interactable component
         XRBaseInteractable interactable =
             spawnedObject.GetComponent<XRBaseInteractable>();
 
@@ -37,11 +39,13 @@ public class SocketSpawner : MonoBehaviour
             Debug.LogError(
                 "Spawned prefab needs an XRBaseInteractable component!"
             );
+
             Destroy(spawnedObject);
+            spawnedObject = null;
             return;
         }
 
-        // Ask the socket to select the spawned object
-        //socket.StartManualInteraction((IXRSelectInteractable)interactable);
+        Debug.Log("Wand spawned and registered!");
+        Debug.Log("Wand spawned: " + spawnedObject.name);
     }
 }
