@@ -1,13 +1,15 @@
+
 using UnityEngine;
 using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class ButtonTest : MonoBehaviour
 {
-    public Shoot shootScript;
+    private Shoot shootScript;
+
     public GameObject switch_color;
     public XRGrabInteractable bookGrab;
-    public SocketSpawner socketSpawner;
+    public WandSpawner wandSpawner;
     public SpellSequenceManager sequenceManager;
 
     public string spellName;
@@ -27,9 +29,18 @@ public class ButtonTest : MonoBehaviour
             return;
         }
 
+        if (wandSpawner == null || wandSpawner.spawnedWand == null)
+        {
+            Debug.LogError("Spawned Wand not found!");
+            return;
+        }
+
+        shootScript = wandSpawner.spawnedWand
+            .GetComponentInChildren<Shoot>(true);
+
         if (shootScript == null)
         {
-            Debug.LogError("Shoot Script is not assigned!");
+            Debug.LogError("Shoot.cs not found on spawned Wand!");
             return;
         }
 
